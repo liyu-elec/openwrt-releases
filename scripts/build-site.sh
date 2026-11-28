@@ -6,11 +6,7 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 ARTIFACTS="$ROOT/artifacts"
 SITE="$ROOT/site"
 OUT="$ROOT/dist"
-SITE_URL=${SITE_URL:-}
-if [[ -z "$SITE_URL" ]]; then
-	printf 'SITE_URL is required, for example: SITE_URL=https://apk.example.com %s\n' "$0" >&2
-	exit 1
-fi
+SITE_URL=${SITE_URL:-https://openwrt-releases.leop.eu.org}
 if [[ ! "$SITE_URL" =~ ^https?:// ]]; then
 	printf 'SITE_URL must start with http:// or https://: %s\n' "$SITE_URL" >&2
 	exit 1

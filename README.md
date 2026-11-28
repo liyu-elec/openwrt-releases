@@ -9,7 +9,7 @@ Public binary artifacts for the customized OpenWrt build.
 
 ## APK feed
 
-Cloudflare Workers Builds setup, device instructions, and the OpenWrt Actions auto-publish patch are in [docs/cloudflare-workers.md](docs/cloudflare-workers.md).
+Cloudflare Workers Builds setup, device instructions, and the OpenWrt Actions auto-publish patch are in [docs/cloudflare-workers.md](docs/cloudflare-workers.md). A maintainer-ready change notice is in [docs/maintainer-notice.md](docs/maintainer-notice.md).
 
 Worker name:
 
@@ -17,7 +17,13 @@ Worker name:
 openwrt-releases
 ```
 
-Set the `SITE_URL` build variable to the final workers.dev or custom-domain URL. Current architecture:
+Repository URL:
+
+```text
+https://openwrt-releases.leop.eu.org/
+```
+
+The build defaults to this domain; set `SITE_URL` only when overriding it. Current architecture:
 
 ```text
 aarch64_cortex-a53
@@ -47,7 +53,7 @@ Or copy newly built APKs into `artifacts/aarch64_cortex-a53/<feed>/`, reindex, a
 ```sh
 APK_BIN=/path/to/openwrt/staging_dir/host/bin/apk \
   ./scripts/reindex.sh aarch64_cortex-a53
-SITE_URL=https://apk.example.com npm run build
+npm run build
 git push origin main
 ```
 

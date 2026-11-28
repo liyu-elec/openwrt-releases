@@ -25,31 +25,29 @@ directory = "./dist"
 
 `npm run build` 会执行 `scripts/build-site.sh`，生成 `dist/`；随后 `wrangler deploy` 上传整个静态资源目录。仓库通过 `.node-version` 固定使用 Node.js 22，并锁定 Wrangler 4.169.0。
 
-## 2. 必须配置 SITE_URL
+## 2. 域名与 SITE_URL
 
-Workers Builds 不会自动把最终域名注入构建脚本，因此需要在 **高级设置 → Build variables** 或 **Settings → Build → Build variables and secrets** 中添加：
-
-```text
-SITE_URL=https://apk.example.com
-```
-
-请使用最终要写入路由器的仓库地址，不要带结尾 `/`。
-
-如果还没有自定义域名，可以第一次先临时填写：
+仓库默认域名已经设置为：
 
 ```text
-SITE_URL=https://openwrt-releases.invalid
+https://openwrt-releases.leop.eu.org/
 ```
 
-完成首次部署后，在 Worker 概览页复制实际 workers.dev 地址，或在 **Settings → Domains & Routes** 绑定自定义域名，再把 `SITE_URL` 改成真实地址并重新部署。
+`scripts/build-site.sh` 默认使用该域名生成 `repositories.txt`，因此正常部署不需要额外填写 `SITE_URL`。
+
+如果切换域名，在 **高级设置 → Build variables** 或 **Settings → Build → Build variables and secrets** 中添加覆盖值，不要带结尾 `/`：
+
+```text
+SITE_URL=https://new-domain.example.com
+```
 
 ## 3. 自定义域名
 
 1. 进入 Worker → **Settings → Domains & Routes**。
 2. 选择 **Add custom domain**。
-3. 输入例如 `apk.example.com`。
+3. 输入 `openwrt-releases.leop.eu.org`。
 4. 等待域名和证书状态正常。
-5. 将构建变量 `SITE_URL` 更新为 `https://apk.example.com` 并重新部署。
+5. 确认构建生成的 `repositories.txt` 使用 `https://openwrt-releases.leop.eu.org/`。
 
 > 如果目标用户主要在中国大陆，Cloudflare 的海外节点并不能保证稳定的国内访问。使用中国大陆可稳定访问的自有域名，或后续接入国内 CDN/对象存储，仍然有必要。若使用国内节点服务，需按服务商要求完成备案。
 
@@ -146,7 +144,7 @@ export APK_BIN=/path/to/openwrt/staging_dir/host/bin/apk
 ```sh
 APK_BIN=/path/to/openwrt/staging_dir/host/bin/apk \
   ./scripts/reindex.sh aarch64_cortex-a53
-SITE_URL=https://apk.example.com npm run build
+SITE_URL=https://openwrt-releases.leop.eu.org npm run build
 ```
 
 ## 8. 设备使用
@@ -155,10 +153,10 @@ SITE_URL=https://apk.example.com npm run build
 
 ```sh
 cat > /etc/apk/repositories.d/liyu-elec.list <<'EOF'
-https://apk.example.com/aarch64_cortex-a53/base/packages.adb
-https://apk.example.com/aarch64_cortex-a53/packages/packages.adb
-https://apk.example.com/aarch64_cortex-a53/luci/packages.adb
-https://apk.example.com/aarch64_cortex-a53/private/packages.adb
+https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/base/packages.adb
+https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/packages/packages.adb
+https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/luci/packages.adb
+https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/private/packages.adb
 EOF
 
 apk update
@@ -188,7 +186,7 @@ Workers Static Assets 默认对 Range 请求返回完整文件和 `200 OK`，不
 确认设备访问的是 Worker 最终域名，并检查缓存：
 
 ```sh
-curl -I https://apk.example.com/aarch64_cortex-a53/private/packages.adb
+curl -I https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/private/packages.adb
 apk update --force-refresh
 ```
 

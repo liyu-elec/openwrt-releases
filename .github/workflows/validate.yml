@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  SITE_URL: https://openwrt-releases.invalid
+  SITE_URL: https://openwrt-releases.leop.eu.org
 
 jobs:
   build:
