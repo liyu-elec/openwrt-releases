@@ -20,7 +20,7 @@
 </head>
 <body>
 	<h1>OpenWrt APK Repository</h1>
-	<p class="muted">由 Cloudflare Workers Static Assets 提供的静态 APK feed。当前 feed 由 OpenWrt 25.12 稳定分支构建，包含内核模块所在的 <code>targets</code> feed。</p>
+	<p class="muted">由 Cloudflare Workers Static Assets 提供的静态 APK feed。</p>
 
 	<h2>设备添加仓库</h2>
 	<p>下载 <a href="/repositories.txt">repositories.txt</a>，将内容写入设备的 <code>/etc/apk/repositories.d/liyu-elec.list</code>，然后执行：</p>
@@ -31,13 +31,12 @@ apk add &lt;package-name&gt;</code></pre>
 	<table>
 		<thead><tr><th>架构</th><th>Feed</th><th>索引</th></tr></thead>
 		<tbody>
-			<tr><td rowspan="4"><code>aarch64_cortex-a53</code></td><td><code>base</code></td><td><a href="/aarch64_cortex-a53/base/packages.adb">packages.adb</a></td></tr>
+			<tr><td rowspan="3"><code>aarch64_cortex-a53</code></td><td><code>base</code></td><td><a href="/aarch64_cortex-a53/base/packages.adb">packages.adb</a></td></tr>
 			<tr><td><code>packages</code></td><td><a href="/aarch64_cortex-a53/packages/packages.adb">packages.adb</a></td></tr>
 			<tr><td><code>luci</code></td><td><a href="/aarch64_cortex-a53/luci/packages.adb">packages.adb</a></td></tr>
-			<tr><td><code>targets</code></td><td><a href="/aarch64_cortex-a53/targets/packages.adb">packages.adb</a></td></tr>
 		</tbody>
 	</table>
-	<p class="muted">私有 App 首次发布后，会增加独立的 <code>private</code> feed。APK 索引公钥：<a href="/aarch64_cortex-a53/apk-public-key.pem">apk-public-key.pem</a>。</p>
+	<p class="muted">私有 App 首次发布后，会增加独立的 <code>private</code> feed。</p>
 
 	<h2>说明</h2>
 	<ul>
