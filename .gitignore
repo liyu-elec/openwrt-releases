@@ -1,0 +1,15 @@
+# Never commit local build trees or secrets to the public artifact repository.
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*token*
+build_dir/
+staging_dir/
+dl/
+bin/
+.config
+feeds.conf
