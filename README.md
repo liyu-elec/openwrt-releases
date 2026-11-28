@@ -35,6 +35,7 @@ Available feeds:
 /aarch64_cortex-a53/base/packages.adb
 /aarch64_cortex-a53/packages/packages.adb
 /aarch64_cortex-a53/luci/packages.adb
+/aarch64_cortex-a53/targets/packages.adb
 ```
 
 A separate `private` feed is added when the first private application is published.
