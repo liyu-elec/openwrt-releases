@@ -13,3 +13,8 @@ dl/
 bin/
 .config
 feeds.conf
+
+# Cloudflare Pages / local build output.
+dist/
+.wrangler/
+node_modules/

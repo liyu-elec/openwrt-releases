@@ -1,0 +1,66 @@
+diff --git a/scripts/ci/publish-release.sh b/scripts/ci/publish-release.sh
+index f5e765ac..643f250e 100755
+--- a/scripts/ci/publish-release.sh
++++ b/scripts/ci/publish-release.sh
+@@ -52,3 +52,61 @@ case "$TARGET" in
+ 		done
+ 		;;
+ esac
++
++publish_pages_feed()
++{
++	ARCH=${APK_ARCH:-aarch64_cortex-a53}
++	WORK=$(mktemp -d "${TMPDIR:-/tmp}/openwrt-releases.XXXXXX")
++	trap 'rm -rf -- "$WORK"' EXIT HUP INT TERM
++
++	# Use gh's credential helper instead of embedding the token in the remote URL.
++	gh auth setup-git
++	git clone --depth 1 --branch main "https://github.com/$REPO.git" "$WORK/repo"
++	cd "$WORK/repo"
++	git config user.name "github-actions[bot]"
++	git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
++
++	set -- base packages luci
++	if [ -d "$ROOT/dist/apk/private" ]; then
++		set -- "$@" private
++	fi
++	for feed do
++		src="$ROOT/dist/apk/$feed"
++		dest="artifacts/$ARCH/$feed"
++		if [ ! -d "$src" ]; then
++			echo "Missing APK build output: $src" >&2
++			exit 1
++		fi
++		rm -rf -- "$dest"
++		mkdir -p -- "$dest"
++		cp -a "$src"/. "$dest"/
++		git add -- "$dest"
++	done
++
++	if git diff --cached --quiet; then
++		echo "Cloudflare Pages feed is already up to date"
++		return 0
++	fi
++
++	git commit -m "artifacts: OpenWrt APK $SHORT_SHA" \
++		-m "Source: $SOURCE_URL"
++
++	# A push to main triggers the Cloudflare Pages Git integration.
++	attempt=1
++	while ! git push origin HEAD:main; do
++		if [ "$attempt" -ge 3 ]; then
++			echo "Could not push Cloudflare Pages feed after $attempt attempts" >&2
++			exit 1
++		fi
++		git pull --rebase origin main
++		attempt=$((attempt + 1))
++	done
++
++	echo "Cloudflare Pages feed updated from $SHA"
++}
++
++case "$TARGET" in
++	apk|both)
++		publish_pages_feed
++		;;
++esac

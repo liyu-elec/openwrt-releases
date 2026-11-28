@@ -1,0 +1,25 @@
+name: Validate Pages feed
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build static site
+        run: bash scripts/build-site.sh
+
+      - name: Check generated files
+        run: |
+          test -f dist/index.html
+          test -f dist/repositories.txt
+          test -f dist/build-info.json

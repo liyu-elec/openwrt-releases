@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="referrer" content="no-referrer">
+	<title>OpenWrt APK Repository</title>
+	<style>
+		:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+		body { max-width: 900px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.65; }
+		h1 { margin-bottom: .25rem; }
+		.muted { opacity: .7; }
+		table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+		th, td { padding: .65rem .5rem; border-bottom: 1px solid #8884; text-align: left; }
+		pre { overflow-x: auto; padding: 1rem; border-radius: .5rem; background: #8882; }
+		code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+		.notice { padding: .85rem 1rem; border-left: .3rem solid #d19a00; background: #d19a0018; }
+		a { color: #1677c8; }
+	</style>
+</head>
+<body>
+	<h1>OpenWrt APK Repository</h1>
+	<p class="muted">由 Cloudflare Pages 提供的静态 APK feed。</p>
+
+	<h2>设备添加仓库</h2>
+	<p>下载 <a href="/repositories.txt">repositories.txt</a>，将内容写入设备的 <code>/etc/apk/repositories.d/liyu-elec.list</code>，然后执行：</p>
+	<pre><code>apk update
+apk add &lt;package-name&gt;</code></pre>
+
+	<h2>当前 feed</h2>
+	<table>
+		<thead><tr><th>架构</th><th>Feed</th><th>索引</th></tr></thead>
+		<tbody>
+			<tr><td rowspan="3"><code>aarch64_cortex-a53</code></td><td><code>base</code></td><td><a href="/aarch64_cortex-a53/base/packages.adb">packages.adb</a></td></tr>
+			<tr><td><code>packages</code></td><td><a href="/aarch64_cortex-a53/packages/packages.adb">packages.adb</a></td></tr>
+			<tr><td><code>luci</code></td><td><a href="/aarch64_cortex-a53/luci/packages.adb">packages.adb</a></td></tr>
+		</tbody>
+	</table>
+	<p class="muted">私有 App 首次发布后，会增加独立的 <code>private</code> feed。</p>
+
+	<h2>说明</h2>
+	<ul>
+		<li>APK 文件名包含版本，页面会为 APK 设置长期缓存，为索引设置短期缓存。</li>
+		<li>Cloudflare Pages 单文件上限为 25 MiB；超过限制的 APK 需要改用 R2 加 Pages Functions。</li>
+		<li>不要关闭 APK 签名校验，不要使用 <code>--allow-untrusted</code> 安装软件包。</li>
+	</ul>
+
+	<p class="muted">构建信息：<a href="/build-info.json">build-info.json</a></p>
+</body>
+</html>

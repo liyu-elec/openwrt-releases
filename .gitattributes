@@ -1,0 +1,7 @@
+*.apk binary
+*.adb binary
+*.itb binary
+*.bin binary
+
+# Unified diff context lines legitimately contain a leading space before a tab.
+docs/*.patch whitespace=-space-before-tab
