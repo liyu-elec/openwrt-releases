@@ -1,5 +1,5 @@
 diff --git a/scripts/ci/publish-release.sh b/scripts/ci/publish-release.sh
-index f5e765ac..643f250e 100755
+index f5e765ac..497c9843 100755
 --- a/scripts/ci/publish-release.sh
 +++ b/scripts/ci/publish-release.sh
 @@ -52,3 +52,61 @@ case "$TARGET" in
@@ -7,7 +7,7 @@ index f5e765ac..643f250e 100755
  		;;
  esac
 +
-+publish_pages_feed()
++publish_workers_feed()
 +{
 +	ARCH=${APK_ARCH:-aarch64_cortex-a53}
 +	WORK=$(mktemp -d "${TMPDIR:-/tmp}/openwrt-releases.XXXXXX")
@@ -38,29 +38,29 @@ index f5e765ac..643f250e 100755
 +	done
 +
 +	if git diff --cached --quiet; then
-+		echo "Cloudflare Pages feed is already up to date"
++		echo "Cloudflare Workers feed is already up to date"
 +		return 0
 +	fi
 +
 +	git commit -m "artifacts: OpenWrt APK $SHORT_SHA" \
 +		-m "Source: $SOURCE_URL"
 +
-+	# A push to main triggers the Cloudflare Pages Git integration.
++	# A push to main triggers the Cloudflare Workers Git integration.
 +	attempt=1
 +	while ! git push origin HEAD:main; do
 +		if [ "$attempt" -ge 3 ]; then
-+			echo "Could not push Cloudflare Pages feed after $attempt attempts" >&2
++			echo "Could not push Cloudflare Workers feed after $attempt attempts" >&2
 +			exit 1
 +		fi
 +		git pull --rebase origin main
 +		attempt=$((attempt + 1))
 +	done
 +
-+	echo "Cloudflare Pages feed updated from $SHA"
++	echo "Cloudflare Workers feed updated from $SHA"
 +}
 +
 +case "$TARGET" in
 +	apk|both)
-+		publish_pages_feed
++		publish_workers_feed
 +		;;
 +esac

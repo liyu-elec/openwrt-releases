@@ -20,7 +20,7 @@
 </head>
 <body>
 	<h1>OpenWrt APK Repository</h1>
-	<p class="muted">由 Cloudflare Pages 提供的静态 APK feed。</p>
+	<p class="muted">由 Cloudflare Workers Static Assets 提供的静态 APK feed。</p>
 
 	<h2>设备添加仓库</h2>
 	<p>下载 <a href="/repositories.txt">repositories.txt</a>，将内容写入设备的 <code>/etc/apk/repositories.d/liyu-elec.list</code>，然后执行：</p>
@@ -41,7 +41,7 @@ apk add &lt;package-name&gt;</code></pre>
 	<h2>说明</h2>
 	<ul>
 		<li>APK 文件名包含版本，页面会为 APK 设置长期缓存，为索引设置短期缓存。</li>
-		<li>Cloudflare Pages 单文件上限为 25 MiB；超过限制的 APK 需要改用 R2 加 Pages Functions。</li>
+		<li>Cloudflare Workers Static Assets 单文件上限为 25 MiB；超过限制的 APK 需要改用 R2 加 Worker。</li>
 		<li>不要关闭 APK 签名校验，不要使用 <code>--allow-untrusted</code> 安装软件包。</li>
 	</ul>
 

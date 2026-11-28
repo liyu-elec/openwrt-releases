@@ -1,4 +1,4 @@
-name: Validate Pages feed
+name: Validate Workers feed
 
 on:
   push:
@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SITE_URL: https://openwrt-releases.invalid
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,8 +18,20 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Build static site
-        run: bash scripts/build-site.sh
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Wrangler
+        run: npm ci
+
+      - name: Build static assets
+        run: npm run build
+
+      - name: Validate Wrangler deployment
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/wrangler-dry-run"
 
       - name: Check generated files
         run: |

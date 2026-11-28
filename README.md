@@ -3,21 +3,21 @@
 Public binary artifacts for the customized OpenWrt build.
 
 - APK packages and `packages.adb` indexes are stored under `artifacts/`.
-- Cloudflare Pages builds the static site from `site/` and `artifacts/`.
+- Cloudflare Workers Builds generates and deploys the static feed from `dist/`.
 - ROM images and checksums remain attached to GitHub Releases.
 - No source code, private build configuration, signing keys, credentials, or device identity data is stored here.
 
 ## APK feed
 
-Cloudflare Pages setup, device instructions, and the OpenWrt Actions auto-publish patch are in [docs/cloudflare-pages.md](docs/cloudflare-pages.md).
+Cloudflare Workers Builds setup, device instructions, and the OpenWrt Actions auto-publish patch are in [docs/cloudflare-workers.md](docs/cloudflare-workers.md).
 
-Default Pages URL:
+Worker name:
 
 ```text
-https://openwrt-apk.pages.dev
+openwrt-releases
 ```
 
-Current architecture:
+Set the `SITE_URL` build variable to the final workers.dev or custom-domain URL. Current architecture:
 
 ```text
 aarch64_cortex-a53
@@ -47,11 +47,11 @@ Or copy newly built APKs into `artifacts/aarch64_cortex-a53/<feed>/`, reindex, a
 ```sh
 APK_BIN=/path/to/openwrt/staging_dir/host/bin/apk \
   ./scripts/reindex.sh aarch64_cortex-a53
-./scripts/build-site.sh
+SITE_URL=https://apk.example.com npm run build
 git push origin main
 ```
 
-Cloudflare Pages rejects APKs larger than 25 MiB. See the deployment guide for the R2 migration path.
+Cloudflare Workers Static Assets rejects APKs larger than 25 MiB. See the deployment guide for the R2 migration path.
 
 ## ROM
 
