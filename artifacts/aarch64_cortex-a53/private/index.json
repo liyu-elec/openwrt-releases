@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "architecture": "aarch64_cortex-a53",
+  "packages": {
+    "demo-c": "1.0.0-r1",
+    "demo-rust": "1.0.0-r1",
+    "luci-app-demo-c": "1.0.0-r1",
+    "luci-app-demo-rust": "1.0.0-r1",
+    "luci-i18n-demo-c-zh-cn": "1.0.0",
+    "luci-i18n-demo-rust-zh-cn": "1.0.0"
+  }
+}
