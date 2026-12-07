@@ -140,7 +140,7 @@ https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/private/packages.adb
 设备配置示例：
 
 ```sh
-cat > /etc/apk/repositories.d/liyu-elec.list <<'EOF'
+cat > /etc/apk/repositories.d/openwrt-leop.list <<'EOF'
 https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/base/packages.adb
 https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/packages/packages.adb
 https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/luci/packages.adb

@@ -152,7 +152,7 @@ SITE_URL=https://openwrt-releases.leop.eu.org npm run build
 部署完成后，将自动生成的 `repositories.txt` 内容写入设备：
 
 ```sh
-cat > /etc/apk/repositories.d/liyu-elec.list <<'EOF'
+cat > /etc/apk/repositories.d/openwrt-leop.list <<'EOF'
 https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/base/packages.adb
 https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/packages/packages.adb
 https://openwrt-releases.leop.eu.org/aarch64_cortex-a53/luci/packages.adb
