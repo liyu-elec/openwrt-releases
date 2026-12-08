@@ -14,6 +14,6 @@
     "luci-i18n-demo-c-zh-cn": "1.0.1",
     "luci-i18n-demo-rust-zh-cn": "1.0.1",
     "luci-i18n-usbd-factory-zh-cn": "1.0.4",
-    "usbd-factory": "1.0.0-r10"
+    "usbd-factory": "1.0.0-r11"
   }
 }
