@@ -10,10 +10,10 @@
     "kmod-usb-hid": "6.18.64-r1",
     "luci-app-demo-c": "1.0.0-r2",
     "luci-app-demo-rust": "1.0.0-r2",
-    "luci-app-usbd-factory": "1.0.0-r3",
+    "luci-app-usbd-factory": "1.0.0-r4",
     "luci-i18n-demo-c-zh-cn": "1.0.1",
     "luci-i18n-demo-rust-zh-cn": "1.0.1",
-    "luci-i18n-usbd-factory-zh-cn": "1.0.1",
-    "usbd-factory": "1.0.0-r4"
+    "luci-i18n-usbd-factory-zh-cn": "1.0.2",
+    "usbd-factory": "1.0.0-r5"
   }
 }
