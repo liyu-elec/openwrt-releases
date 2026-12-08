@@ -10,6 +10,6 @@ ec468dea8152e2846f4d9bb8778880dd6eb3c395c40e9330c0d93ffebf8d9735  ./kmod-usb-hid
 bfae78486367d61d12e05f812cfb6389bfb53f663c429e304c5d69a861e9b703  ./luci-i18n-demo-c-zh-cn-1.0.1.apk
 d2ad812d9bb1d13288af444b38b2b4ad898127fd0b12e7dfc8a227f0c53bf7c7  ./luci-i18n-demo-rust-zh-cn-1.0.1.apk
 9bb8e3122af46e9857df2ad7f75dba96aa26b1c3023b92d68d8e82ebda43957e  ./luci-i18n-usbd-factory-zh-cn-1.0.5.apk
-7e6b901aa2a652d9cfccd433169c32ee2b5d784891f30c6f90c03b5157d056dc  ./usbd-factory-1.0.0-r12.apk
-5d92db3a622a874260f428d33aef48fa329eaf20bb217f6a1f3eb6a7dddb0833  packages.adb
-b57b8e2c67e5b42f000f5fcc932a828509a0d95feef3d30f9b209dcde02720b7  index.json
+8612db1239d258e22e25e02fe44bf80179da286bac2f5a3e6d6e6f36a0246a3e  ./usbd-factory-1.0.0-r13.apk
+fd11d3b160804fdbdb5930f71b4a9f14e6a2515d924e7ed3b7b6f18395c4db07  packages.adb
+9bd4b61bbccd5d2ce12f7b991823712cf9d6bfb2f61ef9e7acf24a213c27f152  index.json
