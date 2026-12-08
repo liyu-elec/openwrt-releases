@@ -6,10 +6,10 @@ e0bdd8304073af568eb4dc923652d675e8c2b4f4d63b375e6655038a3669c36f  ./kmod-input-c
 ec468dea8152e2846f4d9bb8778880dd6eb3c395c40e9330c0d93ffebf8d9735  ./kmod-usb-hid-6.18.64-r1.apk
 0170c5212ec8ec3f7e71384eb0c8be38f4f4af0d5c7e255650239263fe66cc66  ./luci-app-demo-c-1.0.0-r2.apk
 281e9aecdc2dd62d3a9823bb94a256e5b09eb501062b6a52f9f62fd0b6142be1  ./luci-app-demo-rust-1.0.0-r2.apk
-22e8a34593858d767c9d7c89058c1fabe94e3fed1873dd07eaa793deee830040  ./luci-app-usbd-factory-1.0.0-r7.apk
+2c8af7f926e2fbb2cc98859be794d44d2d93ccda604ab35a27bf8e4b4b2d7a0e  ./luci-app-usbd-factory-1.0.0-r8.apk
 bfae78486367d61d12e05f812cfb6389bfb53f663c429e304c5d69a861e9b703  ./luci-i18n-demo-c-zh-cn-1.0.1.apk
 d2ad812d9bb1d13288af444b38b2b4ad898127fd0b12e7dfc8a227f0c53bf7c7  ./luci-i18n-demo-rust-zh-cn-1.0.1.apk
-9bb8e3122af46e9857df2ad7f75dba96aa26b1c3023b92d68d8e82ebda43957e  ./luci-i18n-usbd-factory-zh-cn-1.0.5.apk
-d807301cc391267e7e57c977852c7a2b0d353dc14f484dc35e0797cd1f55be06  ./usbd-factory-1.0.0-r14.apk
-c8447a2baf0cbd3f008c90557eba92e85639a194bf418eae6db0c73911c7b712  packages.adb
-fe47f1e498b25d5f79fc0183f0cd380bb44d2c847a0dfc41906a86061c5020a3  index.json
+75a659a78c82bdf3bae1da42ec367295e7cad05bc44acb004e0541451a408723  ./luci-i18n-usbd-factory-zh-cn-1.0.6.apk
+5381533a6f026bc1e04ac5b9497040951d39f1baa2b9b80e20af5c2f1ca1feaf  ./usbd-factory-1.0.0-r15.apk
+3d827c9e334fa7e1e577dade322639751a31ab695352f8a00c2d1d5c4eee2f9a  packages.adb
+e43964f4cea4dda5bb07f9664dc2d836497825a0ac83e06993baad4891cc5830  index.json
